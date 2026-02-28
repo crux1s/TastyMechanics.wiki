@@ -17,3 +17,4 @@ Welcome to the TastyMechanics wiki — a reference for users and contributors.
 ---
 
 > TastyMechanics is free and open source (AGPL-3.0). [[GitHub repo](https://github.com/crux1s/TastyMechanics)](https://github.com/crux1s/TastyMechanics)
+> If it's helped your trading, [buy me a coffee ☕](https://www.buymeacoffee.com/Cruxis)
