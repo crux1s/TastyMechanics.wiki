@@ -4,7 +4,7 @@ Welcome to the TastyMechanics wiki — a reference for users and contributors.
 
 ## Pages
 
-- **[[Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started)** — installation, CSV export, first upload
+- **[[Getting Started](https://github.com/crux1s/TastyMechanics/wiki/Getting-Started)](Getting-Started)** — installation, CSV export, first upload
 - **[[How P&L is Calculated](https://claude.ai/chat/How-PnL-is-Calculated)](How-PnL-is-Calculated)** — FIFO equity, options cash flow, campaign accounting
 - **[[Wheel Campaigns](https://claude.ai/chat/Wheel-Campaigns)](Wheel-Campaigns)** — how campaigns are detected, effective basis, house money mode
 - **[[Closed Trades](https://claude.ai/chat/Closed-Trades)](Closed-Trades)** — trade pairing, capture %, close types, strategy classification
