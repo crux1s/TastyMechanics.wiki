@@ -12,12 +12,14 @@ models.py          Dataclasses — Campaign, AppData, ParsedData
 ingestion.py       CSV parsing — pure Python, no Streamlit dependency
 mechanics.py       Analytics engine — FIFO, campaigns, trade classification
 ui_components.py   Visual helpers — formatters, colour functions, chart builders
+report.py          HTML report export — self-contained, no Streamlit dependency
 tastymechanics.py  Streamlit wiring — sidebar, tabs, cached wrappers, rendering
 ```
 
 **Dependency direction (one way only):**
 ```
 tastymechanics.py
+    └── report.py
     └── ui_components.py
     └── mechanics.py
             └── ingestion.py
