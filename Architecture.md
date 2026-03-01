@@ -7,7 +7,7 @@ TastyMechanics is split into focused modules with a strict one-way dependency ch
 ## Module structure
 
 ```
-config.py          Constants only — OPT_TYPES, TRADE_TYPES, thresholds, patterns
+config.py          Constants + COLOURS palette — OPT_TYPES, TRADE_TYPES, thresholds, patterns
 models.py          Dataclasses — Campaign, AppData, ParsedData
 ingestion.py       CSV parsing — pure Python, no Streamlit dependency
 mechanics.py       Analytics engine — FIFO, campaigns, trade classification
@@ -50,6 +50,9 @@ CSV upload (bytes)
 ### main() entry point
 All rendering code runs inside `main()` so figure objects, intermediate DataFrames, and local variables are freed when the function returns, rather than persisting as module globals for the lifetime of the server process.
 
+### COLOURS palette
+`config.py` defines a 13-colour `COLOURS` dict (`green`, `red`, `orange`, `blue`, `text`, `text_muted`, `text_dim`, `border`, `card_bg`, `card_bg2`, `tan`, `white`, `header_text`). `ui_components.py` references these by name throughout. Changing the whole UI colour scheme requires editing only `config.py`.
+
 ### Naive UTC everywhere
 TastyTrade exports UTC timestamps. These are parsed as UTC then immediately stripped to naive (no timezone). No conversion to US/Eastern is performed. All dates are consistently offset by the same amount — calculations are unaffected, and DST complexity is avoided entirely.
 
@@ -64,6 +67,15 @@ Multi-leg option trades are grouped using a Union-Find (disjoint set) algorithm 
 
 ### LEAPS separation
 Trades with DTE > 90 at open are excluded from ThetaGang short-premium metrics and surfaced as a separate callout. This prevents long-dated positions from distorting win rate, capture %, and management rate statistics.
+
+### Candlestick P/L charts
+Weekly and monthly P/L charts use `go.Candlestick` rather than bar charts. Open/High/Low/Close are computed from the running cumulative P/L equity curve within each period — open = where the curve stood at period start, close = where it stood at period end, high/low = the intra-period extremes. This reveals intra-period volatility invisible in simple bar charts.
+
+### HTML report export
+`build_html_report()` produces a fully self-contained HTML file. Plotly figures are embedded via `fig.to_html(include_plotlyjs='cdn')` on the first chart, `False` on subsequent ones (CDN loaded once, reused). The report has two scorecard sections: Portfolio Overview (total P/L, dividends, interest, fees, net deposited) and Options Trading — Credit Trades Only (win rate, capture, profit factor etc.). This distinction prevents trading metrics being misread as portfolio-level numbers.
+
+### Python version compatibility
+f-strings in `ui_components.py` use pre-extracted local variables (`_g = COLOURS['green']`) rather than dict key lookups inside the f-string braces. This avoids a Python 3.12-only syntax feature (same-quote dict keys in f-string expressions) and ensures the app runs on Python 3.10+.
 
 ---
 
