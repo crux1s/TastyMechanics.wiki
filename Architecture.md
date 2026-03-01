@@ -7,18 +7,30 @@ TastyMechanics is split into focused modules with a strict one-way dependency ch
 ## Module structure
 
 ```
-config.py          Constants + COLOURS palette — OPT_TYPES, TRADE_TYPES, thresholds, patterns
-models.py          Dataclasses — Campaign, AppData, ParsedData
-ingestion.py       CSV parsing — pure Python, no Streamlit dependency
-mechanics.py       Analytics engine — FIFO, campaigns, trade classification
-ui_components.py   Visual helpers — formatters, colour functions, chart builders
-report.py          HTML report export — self-contained, no Streamlit dependency
-tastymechanics.py  Streamlit wiring — sidebar, tabs, cached wrappers, rendering
+config.py                    Constants + COLOURS palette — OPT_TYPES, TRADE_TYPES, thresholds, patterns
+models.py                    Dataclasses — Campaign, AppData, ParsedData
+ingestion.py                 CSV parsing — pure Python, no Streamlit dependency
+mechanics.py                 Analytics engine — FIFO, campaigns, trade classification
+ui_components.py             Visual helpers — formatters, colour functions, chart builders
+report.py                    HTML report export — self-contained, no Streamlit dependency
+tabs/tab0_open_positions.py  Open Positions tab renderer
+tabs/tab1_derivatives.py     Derivatives Performance tab renderer
+tabs/tab2_trade_analysis.py  Trade Analysis tab renderer
+tabs/tab3_wheel_campaigns.py Wheel Campaigns tab renderer
+tabs/tab4_all_trades.py      All Trades tab renderer
+tabs/tab5_deposits.py        Deposits, Dividends & Fees tab renderer
+tastymechanics.py            Streamlit wiring — sidebar, cache wrappers, tab orchestration
 ```
 
 **Dependency direction (one way only):**
 ```
 tastymechanics.py
+    └── tabs/tab0_open_positions.py
+    └── tabs/tab1_derivatives.py
+    └── tabs/tab2_trade_analysis.py
+    └── tabs/tab3_wheel_campaigns.py
+    └── tabs/tab4_all_trades.py
+    └── tabs/tab5_deposits.py
     └── report.py
     └── ui_components.py
     └── mechanics.py
@@ -85,7 +97,7 @@ f-strings in `ui_components.py` use pre-extracted local variables (`_g = COLOURS
 
 1. Add the calculation to `mechanics.py` — keep it pure Python, no Streamlit
 2. Add the result to the `AppData` dataclass in `models.py` if it needs to be passed to the UI
-3. Add rendering in the appropriate `render_tabN()` function in `tastymechanics.py`
+3. Add rendering in the appropriate `tabs/tabN_*.py` file
 4. Add tests to `test_tastymechanics.py` using real CSV values
 
 ---
