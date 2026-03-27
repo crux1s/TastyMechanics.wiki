@@ -17,21 +17,24 @@ python >= 3.10
 streamlit >= 1.30
 pandas >= 2.0
 plotly >= 5.0
+yfinance >= 0.2   # optional — only required for live market prices
 ```
 
 ### Install
 
 ```bash
-pip install streamlit pandas plotly
+pip install -r requirements.txt
 ```
 
 ### Run
 
 ```bash
-streamlit run tastymechanics.py
+python3 -m streamlit run tastymechanics.py
 ```
 
 Then open `http://localhost:8501` in your browser.
+
+> **Note:** Use `python3 -m streamlit run` rather than calling `streamlit` directly — the binary may not be on your PATH depending on your environment.
 
 ---
 
@@ -43,7 +46,7 @@ Then open `http://localhost:8501` in your browser.
 4. Click **Download CSV**
 5. Upload the file using the sidebar in the dashboard
 
-> **Why full history matters:** FIFO cost basis for equity P/L requires all prior buy transactions to be present, even if the shares were purchased years ago. A partial export will produce incorrect basis and P/L figures for any position that has earlier lots outside the date range.
+> **Why full history matters:** FIFO cost basis for equity P&L requires all prior buy transactions to be present, even if the shares were purchased years ago. A partial export will produce incorrect basis and P&L figures for any position that has earlier lots outside the date range.
 
 ---
 
@@ -53,7 +56,7 @@ TastyMechanics expects the standard TastyTrade transaction history export. The f
 
 | Column | Used for |
 |---|---|
-| Date | All date filtering and windowed P/L |
+| Date | All date filtering and windowed P&L |
 | Type | Distinguishing trades from money movements |
 | Sub Type | Strategy classification, income detection |
 | Symbol | Option symbol parsing (strike, expiry, type) |
