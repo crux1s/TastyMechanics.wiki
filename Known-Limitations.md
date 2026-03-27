@@ -6,15 +6,8 @@ These are scenarios where TastyMechanics may produce incorrect results or has no
 
 ## Trade classification
 
-### High-priced equity options misclassified as indexes
-**Status: Known bug — fix planned**
-
-Capital Risk for index options (SPX, XSP, NDX) is calculated differently from equity options because they are cash-settled and cannot be covered by shares. The current heuristic identifies index options by strike price > $500. This will misclassify options on high-priced equities (MSTR, NFLX, AVGO, etc.) as indexes, producing inflated Ann Return % figures for those trades.
-
-The fix — an explicit `KNOWN_INDEXES` list — is planned for the next release.
-
 ### Complex multi-leg structures
-PMCC (Poor Man's Covered Call), diagonals, ratio spreads, and jade lizards may not be classified with the correct strategy label. **P&L totals are correct** — only the Trade Type label in the closed trades table may be wrong.
+PMCC (Poor Man's Covered Call), diagonals, ratio spreads, and some exotic combinations may not be classified with the correct strategy label. **P&L totals are correct** — only the Trade Type label in the closed trades table may be wrong.
 
 ---
 
